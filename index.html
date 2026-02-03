@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alex Johnson | Cloud Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0e1117;
+    --bg-card: #161922;
+    --accent: #4ecca8;
+    --accent-dim: rgba(78,204,168,0.12);
+    --text: #e2e4e9;
+    --text-muted: #7a7f8e;
+    --border: rgba(255,255,255,0.06);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Subtle animated grid background ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Glow orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width:420px; height:420px; background:#4ecca8; top:-100px; left:-120px; }
+  .orb-2 { width:320px; height:320px; background:#3b82f6; bottom:-80px; right:-100px; }
+
+  /* ── Layout ── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  /* ── Header / Hero ── */
+  .hero {
+    text-align: center;
+    padding: 60px 0 50px;
+    animation: fadeDown 0.8s ease both;
+  }
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #3b82f6);
+    display: flex; align-items:center; justify-content:center;
+    font-size: 38px; font-weight: 600;
+    margin: 0 auto 24px;
+    box-shadow: 0 0 40px rgba(78,204,168,0.25);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .hero .role {
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero .location {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  /* Contact pills */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill span { color: var(--accent); margin-right: 6px; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+  .section:nth-child(6) { animation-delay: 0.5s; }
+  .section:nth-child(7) { animation-delay: 0.6s; }
+
+  .section-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 12px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .card:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .card-header h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .card-header .date {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .card .company {
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ── Skills Grid ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .skill-tag {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .skill-tag .bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #3b82f6);
+    transition: width 0.6s ease;
+  }
+  .skill-tag:hover .bar { width: 100% !important; }
+
+  /* ── Certs ── */
+  .cert-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cert-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: border-color 0.3s;
+  }
+  .cert-badge:hover { border-color: var(--accent); }
+  .cert-badge .issuer {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  /* ── About text ── */
+  .about-text {
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+  .about-text strong { color: var(--text); font-weight: 500; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── Responsive ── */
+  @media (max-width: 500px) {
+    .hero h1 { font-size: 2rem; }
+    .wrapper { padding: 40px 16px 80px; }
+    .skills-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Glow orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="wrapper">
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div class="avatar">AJ</div>
+    <h1>Alex Johnson</h1>
+    <div class="role">Cloud Engineer</div>
+    <div class="location">📍 Toronto, Ontario, Canada</div>
+    <div class="contact-row">
+      <a href="mailto:alex.johnson@email.com" class="pill"><span>✉</span> alex.johnson@email.com</a>
+      <a href="#" class="pill"><span>💼</span> linkedin.com/in/alexjohnson</a>
+      <a href="#" class="pill"><span>⌘</span> github.com/alexjohnson</a>
+      <a href="tel:+16135550199" class="pill"><span>☎</span> +1 (613) 555-0199</a>
+    </div>
+  </header>
+
+  <!-- ── About ── -->
+  <section class="section">
+    <div class="section-label">About</div>
+    <div class="card">
+      <p class="about-text">
+        Results-driven Cloud Engineer with <strong>4+ years of experience</strong> designing, deploying, and maintaining scalable cloud infrastructure on AWS and Azure. Passionate about infrastructure as code, CI/CD automation, and building resilient systems that power modern applications. Proven track record of reducing costs and improving deployment speed across cross-functional teams.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Experience ── -->
+  <section class="section">
+    <div class="section-label">Experience</div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Senior Cloud Engineer</h3>
+        <span class="date">Mar 2023 – Present</span>
+      </div>
+      <div class="company">TechNova Solutions · Toronto, ON</div>
+      <p>
+        Architected and managed AWS infrastructure serving 2M+ users, reducing cloud spend by 35% through auto-scaling policies and Reserved Instance optimization. Led migration of 12 legacy microservices to Kubernetes (EKS), cutting deployment time from 2 hours to under 10 minutes. Built end-to-end CI/CD pipelines using GitHub Actions and Terraform, enabling daily deployments with zero downtime.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Cloud Engineer</h3>
+        <span class="date">Jun 2021 – Feb 2023</span>
+      </div>
+      <div class="company">DataFlow Inc. · Ottawa, ON</div>
+      <p>
+        Deployed and maintained Azure-based data processing pipelines handling 10TB+ of daily data. Implemented infrastructure as code using Terraform and Ansible, achieving 99.95% uptime SLA. Collaborated with security teams to implement zero-trust networking and compliance automation (SOC 2, GDPR).
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Junior Cloud & DevOps Engineer</h3>
+        <span class="date">Sep 2019 – May 2021</span>
+      </div>
+      <div class="company">CloudBridge Labs · Vancouver, BC</div>
+      <p>
+        Supported AWS cloud deployments and assisted in containerizing applications using Docker. Wrote monitoring dashboards with Grafana and set up alerting with PagerDuty. Gained hands-on experience with VPC networking, IAM policies, and S3 lifecycle management.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Skills ── -->
+  <section class="section">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-tag">AWS<div class="bar" style="width:90%"></div></div>
+      <div class="skill-tag">Azure<div class="bar" style="width:80%"></div></div>
+      <div class="skill-tag">Terraform<div class="bar" style="width:85%"></div></div>
+      <div class="skill-tag">Kubernetes<div class="bar" style="width:78%"></div></div>
+      <div class="skill-tag">Docker<div class="bar" style="width:88%"></div></div>
+      <div class="skill-tag">Python<div class="bar" style="width:75%"></div></div>
+      <div class="skill-tag">CI/CD<div class="bar" style="width:82%"></div></div>
+      <div class="skill-tag">Linux<div class="bar" style="width:80%"></div></div>
+      <div class="skill-tag">Networking<div class="bar" style="width:70%"></div></div>
+      <div class="skill-tag">Security<div class="bar" style="width:72%"></div></div>
+      <div class="skill-tag">Grafana<div class="bar" style="width:65%"></div></div>
+      <div class="skill-tag">GitOps<div class="bar" style="width:74%"></div></div>
+    </div>
+  </section>
+
+  <!-- ── Certifications ── -->
+  <section class="section">
+    <div class="section-label">Certifications</div>
+    <div class="cert-row">
+      <div class="cert-badge">
+        AWS Solutions Architect – Associate
+        <span class="issuer">Amazon Web Services · 2023</span>
+      </div>
+      <div class="cert-badge">
+        Azure Administrator Associate
+        <span class="issuer">Microsoft · 2022</span>
+      </div>
+      <div class="cert-badge">
+        Certified Kubernetes Administrator
+        <span class="issuer">CNCF · 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Education ── -->
+  <section class="section">
+    <div class="section-label">Education</div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Bachelor of Computer Science</h3>
+        <span class="date">2015 – 2019</span>
+      </div>
+      <div class="company">University of Waterloo · Waterloo, ON</div>
+      <p>Focused on distributed systems, networking, and software engineering. Graduated with honours (GPA 3.7/4.0).</p>
+    </div>
+  </section>
+
+  <!-- ── Projects ── -->
+  <section class="section">
+    <div class="section-label">Projects</div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Auto-Scaling Cost Optimizer</h3>
+        <span class="date">2024</span>
+      </div>
+      <p>Built a serverless AWS tool that analyzes EC2 usage patterns and automatically recommends right-sized instances — saved the company $40K/year. Stack: Python, Lambda, CloudWatch, S3.</p>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Multi-Region Disaster Recovery Pipeline</h3>
+        <span class="date">2023</span>
+      </div>
+      <p>Designed and implemented a full DR strategy using AWS Route 53 failover and cross-region replication, achieving an RPO of under 5 minutes for critical workloads.</p>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>Built & hosted with GitHub Pages · <a href="#">View source on GitHub</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
